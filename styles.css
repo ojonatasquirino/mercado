@@ -1043,6 +1043,7 @@ header.app {
 }
 
 /* ---------- scroll helper ---------- */
+/* aparece e troca de seta na hora, sem animação */
 .scroll-jump {
   position: fixed;
   right: 18px;
@@ -1052,32 +1053,20 @@ header.app {
   border-radius: 999px;
   border: 1px solid hsl(var(--border));
   background: hsl(var(--card));
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--foreground));
   box-shadow: var(--shadow-lg);
   cursor: pointer;
-  display: grid;
+  display: none;
   place-items: center;
   z-index: 45;
-  opacity: 0;
-  transform: translateY(8px) scale(.9);
-  pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease, color .15s, background .15s;
 }
 
 .scroll-jump.show {
-  opacity: .9;
-  transform: none;
-  pointer-events: auto;
+  display: grid;
 }
 
 .scroll-jump:hover {
   background: hsl(var(--accent));
-  color: hsl(var(--foreground));
-  opacity: 1;
-}
-
-.scroll-jump:active {
-  transform: translateY(1px) scale(.96);
 }
 
 @keyframes fade {
