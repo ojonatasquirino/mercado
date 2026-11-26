@@ -1042,6 +1042,44 @@ header.app {
   pointer-events: auto;
 }
 
+/* ---------- scroll helper ---------- */
+.scroll-jump {
+  position: fixed;
+  right: 18px;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--muted-foreground));
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 45;
+  opacity: 0;
+  transform: translateY(8px) scale(.9);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, color .15s, background .15s;
+}
+
+.scroll-jump.show {
+  opacity: .9;
+  transform: none;
+  pointer-events: auto;
+}
+
+.scroll-jump:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+  opacity: 1;
+}
+
+.scroll-jump:active {
+  transform: translateY(1px) scale(.96);
+}
+
 @keyframes fade {
   from {
     opacity: 0

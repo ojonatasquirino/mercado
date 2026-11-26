@@ -207,7 +207,33 @@
       $("progBudget").addEventListener("click", openBudget);
     }
 
+    updateScrollJump();
     save();
+  }
+
+  /* ---------------- Scroll helper ---------------- */
+  var SCROLL_MIN = 10;      // só aparece com mais de 10 itens
+  var jumpMode = "down";
+  var ARROW_DOWN = '<path d="M12 5v14M19 12l-7 7-7-7" />';
+  var ARROW_UP = '<path d="M12 19V5M5 12l7-7 7 7" />';
+
+  function updateScrollJump() {
+    var el = $("scrollJump");
+    if (!el) return;
+    if (state.items.length <= SCROLL_MIN) { el.classList.remove("show"); return; }
+    el.classList.add("show");
+    var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    var nearBottom = (window.innerHeight + window.pageYOffset) >= (docH - 160);
+    var mode = nearBottom ? "up" : "down";
+    if (mode !== jumpMode || !$("scrollJumpIcon").innerHTML.trim()) {
+      jumpMode = mode;
+      $("scrollJumpIcon").innerHTML = mode === "up" ? ARROW_UP : ARROW_DOWN;
+      el.setAttribute("aria-label", mode === "up" ? "Voltar ao topo" : "Ir ao final da lista");
+    }
+  }
+  function doScrollJump() {
+    var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    window.scrollTo({ top: jumpMode === "up" ? 0 : docH, behavior: "smooth" });
   }
 
   /* ---------------- Actions ---------------- */
@@ -1064,6 +1090,9 @@
   $("checkoutBtn").addEventListener("click", checkout);
 
   $("calcBtn").addEventListener("click", openCalc);
+  $("scrollJump").addEventListener("click", doScrollJump);
+  window.addEventListener("scroll", updateScrollJump, { passive: true });
+  window.addEventListener("resize", updateScrollJump);
   $("histBtn").addEventListener("click", openHist);
   $("histClose").addEventListener("click", closeHist);
   $("coCancel").addEventListener("click", closeCheckout);
