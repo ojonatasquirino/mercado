@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Página não encontrada · Mercado App</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/mercado/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/mercado/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/mercado/apple-touch-icon.png" sizes="180x180" />
+  <script>
+    // mesmo tema escolhido no app (claro/escuro); sem escolha, segue o sistema
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("mercado_theme_v1"); } catch (e) { }
+      if (t) t = t.replace(/"/g, "");
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: 0 0% 100%;
+      --fg: 240 10% 3.9%;
+      --card: 0 0% 100%;
+      --muted: 240 4.8% 95.9%;
+      --muted-fg: 240 3.8% 46.1%;
+      --border: 240 5.9% 90%;
+      --primary: 240 5.9% 10%;
+      --primary-fg: 0 0% 98%;
+      --radius: .65rem;
+    }
+
+    [data-theme="dark"] {
+      --bg: 240 10% 3.9%;
+      --fg: 0 0% 98%;
+      --card: 240 10% 5.5%;
+      --muted: 240 3.7% 15.9%;
+      --muted-fg: 240 5% 64.9%;
+      --border: 240 3.7% 16%;
+      --primary: 0 0% 98%;
+      --primary-fg: 240 5.9% 10%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background: hsl(var(--bg));
+      color: hsl(var(--fg));
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    main {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin: 0 auto 28px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #52525b 0%, #18181b 55%, #000 100%);
+      color: #fff;
+      box-shadow: 0 10px 30px -10px hsl(240 10% 3.9% / .45);
+    }
+
+    .code {
+      font-size: 5.5rem;
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 2px hsl(var(--border));
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: .95rem;
+      line-height: 1.5;
+      color: hsl(var(--muted-fg));
+      margin-bottom: 24px;
+    }
+
+    /* "cupom" da página que não existe */
+    .receipt {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 14px 16px 12px;
+      margin-bottom: 24px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: .8rem;
+      text-align: left;
+      position: relative;
+    }
+
+    .receipt::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: -1px;
+      border-bottom: 2px dashed hsl(var(--border));
+    }
+
+    .receipt .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+      color: hsl(var(--muted-fg));
+    }
+
+    .receipt .row b {
+      color: hsl(var(--fg));
+      font-weight: 600;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 60%;
+    }
+
+    .receipt .total {
+      border-top: 1px dashed hsl(var(--border));
+      margin-top: 6px;
+      padding-top: 8px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      width: 100%;
+      border-radius: calc(var(--radius) - 2px);
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-fg));
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: .78rem;
+      color: hsl(var(--muted-fg));
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">
+      <svg width="34" height="34" viewBox="96 132 320 296" fill="none" stroke="currentColor" stroke-width="26"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M136 176h220a40 40 0 0 1 40 40v152a40 40 0 0 1-40 40H156a40 40 0 0 1-40-40V196" />
+        <path d="M116 196a40 40 0 0 1 40-40h176v20" />
+        <path d="M396 250h-56a30 30 0 0 0 0 60h56z" />
+        <circle cx="342" cy="280" r="10" fill="currentColor" stroke="none" />
+      </svg>
+    </div>
+
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Esse corredor não existe</h1>
+    <p class="lead">A página que você procurou saiu da prateleira. Sua lista e suas compras continuam salvas.</p>
+
+    <div class="receipt" aria-label="Detalhes do erro">
+      <div class="row"><span>Item</span><b id="path">/pagina</b></div>
+      <div class="row"><span>Status</span><b>Fora de estoque</b></div>
+      <div class="row total"><span>Total</span><b>R$ 0,00</b></div>
+    </div>
+
+    <a class="btn" href="/mercado/">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+      Voltar pra lista
+    </a>
+    <p class="hint">Erro 404 · página não encontrada</p>
+  </main>
+
+  <script>
+    // mostra no "cupom" o endereço que a pessoa tentou abrir
+    (function () {
+      var p = location.pathname.replace(/^\/mercado/, "") || "/";
+      document.getElementById("path").textContent = decodeURIComponent(p);
+    })();
+  </script>
+</body>
+
+</html>
